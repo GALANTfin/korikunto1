@@ -1,0 +1,865 @@
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  color: #222;
+  background: url('../images/background.jpg') no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 20px;
+}
+
+/* ===== SECTIONS ===== */
+.section {
+  margin-bottom: 40px;
+}
+
+/* ===== SPLIT SECTIONS (текст + фото) ===== */
+.split {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 60px; /* вертикальный отступ между абзацами */
+  align-items: flex-start;
+}
+
+.split .text {
+  flex: 1;
+  padding-right: 20px;
+}
+
+.split .image {
+  flex: 1;
+  display: flex;
+  justify-content: center; /* картинка по центру своей половины */
+  align-items: flex-start;
+  max-height: 400px; /* фиксированная высота для всех картинок */
+  overflow: hidden; /* обрезаем лишнее, если картинка выше */
+}
+
+.split .image img {
+  height: 100%;    /* картинка растягивается по высоте блока */
+  width: auto;     /* сохраняем пропорции */
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* ===== TITLES ===== */
+h2 {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.title-strong {
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* ===== TEXT ===== */
+p {
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.small {
+  font-size: 14px;
+  color: #666;
+}
+
+/* ===== BUTTON ===== */
+.btn-primary {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 14px 28px;
+  background: linear-gradient(145deg, #3aa6ff, #0077cc);
+  color: #fff;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 10px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== Второй абзац: две колонки ===== */
+.two-columns {
+  display: flex;
+  gap: 40px;          /* расстояние между колонками */
+  justify-content: space-between; /* равномерное распределение по ширине */
+  margin: 40px auto 20px auto;   /* уменьшили вертикальный отступ сверху и снизу */
+  max-width: 1200px;   /* одинаковое ограничение по бокам */
+  padding: 0 20px;     /* отступы от краёв страницы */
+}
+
+.two-columns .column h2 {
+  margin-bottom: 15px; /* меньше пространства между заголовком и списком */
+}
+
+.two-columns .column ul {
+  margin-top: 0;
+  padding-left: 0;
+}
+
+/* Текст под колонками (если есть абзац после двух колонок) */
+.two-columns + p {
+  text-align: center;
+  max-width: 800px;
+  margin: 20px auto 40px auto; /* чуть меньше сверху и снизу */
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+/* ===== Третий абзац: why-us ===== */
+.why-us {
+  text-align: center;
+  margin: 40px auto; /* уменьшаем расстояние сверху и снизу */
+}
+
+.why-us h2 {
+  margin-bottom: 20px;
+}
+
+.why-us .check-list {
+  max-width: 600px;
+  margin: 0 auto; /* центр списка по горизонтали */
+  text-align: left; /* список внутри всё равно слева, но выровнен по центру страницы */
+}
+
+.two-columns .column {
+  flex: 1;
+}
+
+/* ===== LISTS ===== */
+.list,
+.check-list,
+.icon-list {
+  list-style: none;
+  padding: 0;
+}
+
+.list li,
+.check-list li,
+.icon-list li {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+/* Галочки */
+.check-list li::before {
+  content: "✔";
+  color: #2f9e44;
+  font-weight: bold;
+  margin-right: 12px;
+  font-size: 18px;
+}
+
+.check-list span {
+  font-size: 13px;
+  color: #666;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .split,
+  .two-columns {
+    flex-direction: column;
+  }
+
+  h2,
+  .title-strong {
+    font-size: 26px;
+  }
+
+  p,
+  .list li,
+  .icon-list li {
+    font-size: 16px;
+  }
+
+  .container {
+    padding: 40px 16px;
+  }
+}
+
+/* ===== HEADER ===== */
+header {
+  background-color: #1a4f6c; /* темный голубой */
+  color: #ffffff;
+  padding: 15px 0;
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header .logo {
+  flex: 0 0 30%;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+header .nav {
+  display: flex;
+  gap: 20px;
+}
+
+header .nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  position: relative;
+}
+
+header .nav a:not(:last-child)::after {
+  content: "I";
+  position: absolute;
+  right: -15px;
+  color: #ffffff;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background-color: #cccfd1;
+  color: #ffffff;
+  padding: 20px 0;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+footer .logo {
+  flex: 0 0 30%;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+footer .contact {
+  display: flex;
+  gap: 30px;
+  flex: 1;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+footer .contact div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 16px;
+}
+
+footer .contact div i {
+  font-style: normal;
+}
+
+/* ===== Остальной твой CSS для карт, карточек и прочего ===== */
+.card {
+  background-color: #f7f7f7;
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.page-title {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  color: #222;
+  background-color: #ffffff;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 20px;
+}
+
+/* ===== HEADER ===== */
+header {
+  background-color: #1a4f6c; /* темный голубой */
+  color: #ffffff;
+  padding: 15px 0;
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header .logo {
+  flex: 0 0 30%;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+header .nav {
+  display: flex;
+  gap: 20px;
+}
+
+header .nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  position: relative;
+}
+
+header .nav a:not(:last-child)::after {
+  content: "I";
+  position: absolute;
+  right: -15px;
+  color: #ffffff;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background-color: #1a4f6c;
+  color: #ffffff;
+  padding: 20px 0;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+footer .logo {
+  flex: 0 0 30%;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+footer .contact {
+  display: flex;
+  gap: 30px;
+  flex: 1;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+footer .contact div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 16px;
+}
+
+footer .contact div i {
+  font-style: normal;
+}
+
+/* ===== SPLIT SECTIONS (текст + фото) ===== */
+.split {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 60px; /* вертикальный отступ между абзацами */
+}
+
+.split .text {
+  flex: 1;
+  padding-right: 20px;
+}
+
+.split .image {
+  flex: 1;
+}
+
+.split img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* ===== ТИТУЛЫ ===== */
+h2 {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.split .text h2 {
+  font-family: 'Arial Black', sans-serif;
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+/* ===== ТЕКСТ ===== */
+.split .text p {
+  font-size: 18px;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+/* ===== КНОПКА ===== */
+.btn-primary {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 14px 28px;
+  background: linear-gradient(145deg, #3aa6ff, #0077cc);
+  color: #fff;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 10px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== СПЕЦИФИКА ДЛЯ ЦЕН ===== */
+.price {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.price-small {
+  font-size: 16px;
+  margin-bottom: 20px;
+  color: #555;
+}
+
+/* ===== СПИСКИ С ИКОНКАМИ ===== */
+.check-list {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 15px;
+}
+
+.check-list li {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.check-list li i {
+  font-style: normal;
+  margin-right: 8px;
+  font-size: 18px;
+}
+
+/* ===== МЕЛКИЙ ТЕКСТ ===== */
+.small-text {
+  font-size: 14px;
+  margin-top: 5px;
+  color: #666;
+}
+
+/* ===== ОТСТУПЫ И ЦЕНТРАЛИЗАЦИЯ ===== */
+.section {
+  margin-bottom: 60px;
+}
+
+.split + .split {
+  margin-top: 40px; /* расстояние между абзацами одинаковое */
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .split {
+    flex-direction: column;
+  }
+
+  .split .text {
+    padding-right: 0;
+  }
+
+  h2 {
+    font-size: 28px;
+  }
+
+  .split .text p, .price, .price-small, .check-list li {
+    font-size: 16px;
+  }
+
+  .btn-primary {
+    font-size: 16px;
+    padding: 12px 20px;
+  }
+}
+
+/* ===== Заголовок по центру ===== */
+.section-title-center {
+  text-align: center;
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 40px;
+  color: #222;
+}
+
+/* ===== Контейнер для отзывов ===== */
+.reviews-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 4%; /* пространство между блоками */
+  margin: 0 10%; /* отступы по бокам 10% */
+  flex-wrap: wrap; /* на мобильных блоки станут вертикально */
+}
+
+/* ===== Один отзыв ===== */
+.review-block {
+  width: 43%;
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* лёгкая тень */
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.review-stars {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.review-text {
+  font-size: 16px;
+  margin-bottom: 10px;
+  line-height: 1.4;
+  color: #333;
+}
+
+.review-author {
+  font-weight: bold;
+  font-size: 16px;
+  color: #0077cc;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .reviews-container {
+    flex-direction: column;
+    margin: 0 5%;
+    gap: 20px;
+  }
+
+  .review-block {
+    width: 100%;
+  }
+
+  .section-title-center {
+    font-size: 28px;
+  }
+
+  .review-stars {
+    font-size: 18px;
+  }
+}
+
+/* Контейнер для кнопок */
+.contact-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;       /* расстояние между кнопками */
+  justify-content: center;
+  margin-top: 30px;
+}
+
+/* Стили кнопок */
+.contact-btn {
+  display: inline-block;
+  padding: 14px 24px;
+  background: #0077cc;       /* основной цвет кнопки */
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  transition: all 0.2s ease;
+  text-align: center;
+  min-width: 220px;
+}
+
+.contact-btn:hover {
+  background: #005fa3;        /* темнее при наведении */
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+}
+
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  color: #222;
+  background: url('../images/background.jpg') no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 20px;
+}
+
+/* ===== HEADER ===== */
+header {
+  background-color: #005fa3;
+  color: #fff;
+  padding: 20px 0;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 28px;
+}
+
+.nav a {
+  text-decoration: none;
+  color: #fff;
+  margin-left: 20px;
+  font-weight: 600;
+}
+
+/* ===== SECTION TITLES ===== */
+.section h2 {
+  font-size: 32px;
+  margin-bottom: 20px;
+  text-align: center;
+  color: #222;
+}
+
+.section-title-center {
+  text-align: center;
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 40px;
+}
+
+/* ===== SERVICE BLOCKS ===== */
+
+.service-blocks {
+  display: flex;
+  justify-content: space-between;
+  gap: 4%;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.service-block {
+  width: 48%;
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* ===== CHECK LIST ===== */
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+.check-list li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.check-list li::before {
+  content: "✔";
+  color: #2f9e44;
+  font-weight: bold;
+  margin-right: 12px;
+  font-size: 18px;
+}
+
+/* ===== BUTTON ===== */
+.btn-primary {
+  display: inline-block;
+  margin: 20px auto;
+  padding: 14px 28px;
+  background: linear-gradient(145deg, #3aa6ff, #0077cc);
+  color: #fff;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 10px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background-color: #005fa3;
+  color: #fff;
+  padding: 30px 20px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.footer-container .contact div {
+  margin-top: 5px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .service-blocks {
+    flex-direction: column;
+  }
+
+  .service-block {
+    width: 100%;
+  }
+
+  .section h2 {
+    font-size: 28px;
+  }
+
+  .section-title-center {
+    font-size: 28px;
+  }
+}
+
+header {
+  background-color: rgba(0, 0, 0, 0.6); /* черный с прозрачностью 60% */
+  color: #fff;
+  padding: 20px 0;
+  position: relative; /* чтобы тень работала правильно */
+  z-index: 10;
+}
+
+footer {
+  background-color: rgba(0, 0, 0, 0.6); /* черный с прозрачностью 60% */
+  color: #fff;
+  padding: 30px 20px;
+  text-align: center;
+  font-size: 14px;
+}
+
+header {
+  background-color: rgba(0, 0, 0, 0.6); /* затемнение, фон виден */
+  color: #fff;
+  padding: 10px 0; /* было 20px, уменьшаем в 2 раза */
+  position: relative;
+  z-index: 10;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3); /* легкая тень */
+}
+
+/* Логотип и навигация */
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px; /* внутренний отступ слева/справа */
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 20px; /* уменьшили шрифт */
+}
+
+.nav a {
+  text-decoration: none;
+  color: #fff;
+  margin-left: 15px; /* чуть меньше, чем раньше */
+  font-weight: 600;
+  font-size: 14px; /* уменьшили текст ссылок */
+}
+
+footer {
+  background-color: rgba(0, 0, 0, 0.6); /* затемнение */
+  color: #fff;
+  padding: 10px 20px; /* уменьшаем вертикальный padding */
+  text-align: center;
+  font-size: 12px; /* текст меньше */
+  line-height: 1.2; /* уменьшить межстрочный интервал */
+  box-shadow: 0 -3px 8px rgba(0,0,0,0.3);
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px; /* расстояние между блоками */
+}
+
+.footer-container .logo {
+  font-size: 18px; /* меньше, чем в шапке */
+  font-weight: 700;
+}
+
+.footer-container .contact div {
+  margin: 0; /* убираем верхние отступы */
+  font-size: 12px; /* уменьшаем текст */
+  line-height: 1.2;
+}
+
+
+
